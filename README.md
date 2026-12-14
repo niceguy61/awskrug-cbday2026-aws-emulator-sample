@@ -1,1 +1,1 @@
-# awskrug-cbday2026-aws-emulator-sample
+# AWSKRUG CB Day 2026 AWS Emulator Sample

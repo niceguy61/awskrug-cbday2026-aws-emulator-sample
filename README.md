@@ -10,9 +10,45 @@ AWS를 처음 다루는데 비용 폭탄이 걱정되는 사람을 위한 샘플
 
 목표는 단순합니다.
 
-1. 실제 AWS 계정에 만들기 전에 로컬 에뮬레이터에서 S3, DynamoDB, SQS를 검증합니다.
+1. 실제 AWS 계정에 만들기 전에 로컬 에뮬레이터에서 S3, DynamoDB, SQS와 VPC·subnet·security group·EC2 record를 검증합니다.
 2. 같은 리소스를 IaC 코드로 남깁니다.
 3. 검증이 끝나면 예산 알림과 삭제 체크리스트를 확인하고 실제 AWS에 작게 적용할 준비를 마칩니다.
+
+## 무엇을 만드나요?
+
+Terraform 한 번으로 데이터 리소스와 네트워크를 같이 만듭니다.
+
+| 구분 | 리소스 | 내용 |
+|---|---|---|
+| 데이터 | S3 | `demo-emulator-bucket-001`, `hello.txt`, auto-seed 객체 |
+| 데이터 | DynamoDB | `demo-notes`, on-demand, auto-seed 노트 |
+| 데이터 | SQS | `demo-queue`, auto-seed 메시지 |
+| 네트워크 | VPC | `demo-vpc`, `10.0.0.0/16`, DNS 지원 |
+| 네트워크 | Public subnet | `demo-public-a` `10.0.1.0/24`, `demo-public-b` `10.0.2.0/24` |
+| 네트워크 | Private subnet | `demo-private-a` `10.0.11.0/24`, `demo-private-b` `10.0.12.0/24` |
+| 네트워크 | Internet Gateway / Route table | public subnet은 IGW로 `0.0.0.0/0`, private subnet은 내부 라우팅만 |
+| 보안 | Security group | `demo-web-sg` 80/443, `demo-app-sg` web SG에서 8080, `demo-db-sg` app SG에서 5432 |
+| 컴퓨트 | EC2 record | `demo-ec2`, `t3.micro`, public subnet A, web/app SG 연결 |
+
+```mermaid
+flowchart TB
+  Internet --> IGW[Internet Gateway]
+  IGW --> VPC[demo-vpc 10.0.0.0/16]
+  VPC --> PubA[public-a 10.0.1.0/24]
+  VPC --> PubB[public-b 10.0.2.0/24]
+  VPC --> PriA[private-a 10.0.11.0/24]
+  VPC --> PriB[private-b 10.0.12.0/24]
+  PubA --> EC2[demo-ec2 record<br/>web-sg + app-sg]
+  EC2 --> AppSG[demo-app-sg :8080]
+  AppSG --> DbSG[demo-db-sg :5432]
+  App[Sample app auto-seed] --> S3[S3]
+  App --> DDB[DynamoDB]
+  App --> SQS[SQS]
+```
+
+NAT Gateway는 기본값이 꺼져 있습니다. 실제 AWS에서는 시간당 비용이 붙는 대표 리소스라서, 로컬에서는 record로만 확인하고 실제 적용 때는 의도적으로 켜야 합니다.
+
+중요한 한계도 분명히 해둡니다. 에뮬레이터의 VPC·subnet·security group·EC2는 API/control-plane record입니다. 실제 VM 부팅, SSH/RDP, user data 실행, VPC 안 네트워크 트래픽은 검증되지 않습니다.
 
 ## 먼저 읽을 안전 규칙
 

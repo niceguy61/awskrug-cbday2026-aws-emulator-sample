@@ -24,6 +24,34 @@ This is a sample app and hands-on lab for people who are new to AWS and worried 
 
 Important limit: in AWS Emulator, EC2/VPC/security groups are control-plane records. No real VM boots, user data does not run, SSH/RDP does not work, and no network traffic flows through the emulated VPC.
 
+## Network architecture
+
+| Area | Resource | Details |
+|---|---|---|
+| VPC | `demo-vpc` | `10.0.0.0/16`, DNS support and hostnames |
+| Public subnets | `demo-public-a`, `demo-public-b` | `10.0.1.0/24`, `10.0.2.0/24`, route to Internet Gateway |
+| Private subnets | `demo-private-a`, `demo-private-b` | `10.0.11.0/24`, `10.0.12.0/24`, no Internet route by default |
+| Security groups | `demo-web-sg`, `demo-app-sg`, `demo-db-sg` | 80/443 to web, 8080 from web SG to app, 5432 from app SG to db |
+| EC2 record | `demo-ec2` | `t3.micro`, public subnet A, web/app security groups |
+
+```mermaid
+flowchart TB
+  Internet --> IGW[Internet Gateway]
+  IGW --> VPC[demo-vpc 10.0.0.0/16]
+  VPC --> PubA[public-a 10.0.1.0/24]
+  VPC --> PubB[public-b 10.0.2.0/24]
+  VPC --> PriA[private-a 10.0.11.0/24]
+  VPC --> PriB[private-b 10.0.12.0/24]
+  PubA --> EC2[demo-ec2 record<br/>web-sg + app-sg]
+  EC2 --> AppSG[demo-app-sg :8080]
+  AppSG --> DbSG[demo-db-sg :5432]
+  App[Sample app auto-seed] --> S3[S3]
+  App --> DDB[DynamoDB]
+  App --> SQS[SQS]
+```
+
+NAT Gateway is off by default because it is a classic surprise-cost resource on real AWS.
+
 ## Quick start on Windows
 
 Requirements: Docker Desktop, AWS CLI v2, Terraform, Python.

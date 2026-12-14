@@ -1,0 +1,54 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AWS Emulator beginner demo resources - S3, DynamoDB, SQS
+
+Parameters:
+  BucketName:
+    Type: String
+    Default: demo-emulator-bucket-001
+    Description: 실제 AWS에서는 전 세계적으로 유일한 이름으로 바꾸세요.
+
+Resources:
+  DemoBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: !Ref BucketName
+      Tags:
+        - Key: Project
+          Value: aws-emulator-demo
+        - Key: Environment
+          Value: lab
+
+  DemoTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: demo-notes
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+      Tags:
+        - Key: Project
+          Value: aws-emulator-demo
+        - Key: Environment
+          Value: lab
+
+  DemoQueue:
+    Type: AWS::SQS::Queue
+    Properties:
+      QueueName: demo-queue
+      Tags:
+        - Key: Project
+          Value: aws-emulator-demo
+        - Key: Environment
+          Value: lab
+
+Outputs:
+  BucketName:
+    Value: !Ref DemoBucket
+  TableName:
+    Value: !Ref DemoTable
+  QueueUrl:
+    Value: !Ref DemoQueue

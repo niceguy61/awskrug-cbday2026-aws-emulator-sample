@@ -1,0 +1,26 @@
+# Local runtime files
+logs/
+hello.txt
+downloaded.txt
+__pycache__/
+*.pyc
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.backup
+.terraform.lock.hcl
+crash.log
+crash.*.log
+
+# Local credentials and emulator runtime files
+.aws/
+emulator_credentials
+ca.pem
+truststore.p12
+
+# OS/editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -22,14 +22,15 @@ aws dynamodb create-table `
   --attribute-definitions AttributeName=id,AttributeType=S `
   --key-schema AttributeName=id,KeyType=HASH `
   --billing-mode PAY_PER_REQUEST | Out-Null
+aws dynamodb wait table-exists --table-name $Table
 
 aws dynamodb put-item `
   --table-name $Table `
-  --item '{\"id\":{\"S\":\"1\"},\"title\":{\"S\":\"hello emulator\"}}'
+  --item 'id={S=1},title={S=hello emulator}'
 
 aws dynamodb get-item `
   --table-name $Table `
-  --key '{\"id\":{\"S\":\"1\"}}'
+  --key 'id={S=1}'
 
 Write-Host ""
 Write-Host "== Failure case: table name is too short =="

@@ -14,6 +14,11 @@ AWS를 처음 다루는데 비용 폭탄이 걱정되는 사람을 위한 샘플
 2. 같은 리소스를 IaC 코드로 남깁니다.
 3. 검증이 끝나면 예산 알림과 삭제 체크리스트를 확인하고 실제 AWS에 작게 적용할 준비를 마칩니다.
 
+## 발표 자료
+
+- [PDF로 보기](docs/presentation/aws-emulator-cbday2027.pdf): GitHub에서 바로 볼 수 있습니다.
+- [인터랙티브 HTML](docs/presentation/aws-emulator-cbday2027.html): 파일을 내려받아 Chrome에서 여세요. 인터넷 없이 동작합니다. `→` 키로 다음 단계, `P` 키로 발표자 노트를 엽니다.
+
 ## 무엇을 만드나요?
 
 Terraform 한 번으로 데이터 리소스와 네트워크를 같이 만듭니다.
@@ -293,5 +298,5 @@ aws-emulator-demo-lab/
   powershell/           # Windows PowerShell
   iac/cloudformation/   # AWS native 예제
   iac/opentofu/         # 오픈소스 IaC 예제
-  docs/                 # 실제 AWS 적용 체크리스트, 트러블슈팅
+  docs/                 # 실제 AWS 적용 체크리스트, 트러블슈팅, 발표 자료
 ```

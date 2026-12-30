@@ -8,6 +8,11 @@
 
 This is a sample app and hands-on lab for people who are new to AWS and worried about a surprise bill. It verifies S3, DynamoDB, SQS, VPC, subnets, security groups, and an EC2 record locally with AWS Emulator first, then shows how to switch the same Terraform code to real AWS with safety gates.
 
+## Presentation (Korean)
+
+- [PDF](docs/presentation/aws-emulator-cbday2027.pdf): viewable on GitHub.
+- [Interactive HTML](docs/presentation/aws-emulator-cbday2027.html): download it and open it in Chrome. It works offline. Press `→` for the next step and `P` for speaker notes.
+
 ## What this sample does
 
 - Runs AWS Emulator locally in Docker on `https://127.0.0.1:9297`.

@@ -22,6 +22,7 @@ AUTO_SEED_DEFAULT = os.environ.get("AUTO_SEED", "1") not in ("0", "false", "Fals
 AUTO_SEED_INTERVAL = max(1, int(os.environ.get("AUTO_SEED_INTERVAL_SECONDS", "5")))
 LOG_FILE = Path(os.environ.get("SAMPLE_LOG_FILE", "logs/sample-app.log"))
 APP_PORT = int(os.environ.get("APP_PORT", "8080"))
+APP_HOST = os.environ.get("APP_HOST", "127.0.0.1")
 
 _recent_logs = deque(maxlen=120)
 _log_lock = threading.Lock()
@@ -416,7 +417,7 @@ if __name__ == "__main__":
     log_event(f"sample app endpoint={ENDPOINT} bucket={BUCKET} table={TABLE} queue={QUEUE}")
     if AUTO_SEED_DEFAULT:
         AUTO_SEEDER.start()
-    server = ThreadingHTTPServer(("127.0.0.1", APP_PORT), Handler)
+    server = ThreadingHTTPServer((APP_HOST, APP_PORT), Handler)
     print(f"Sample app: http://127.0.0.1:{APP_PORT}", flush=True)
     if os.environ.get("OPEN_BROWSER") == "1":
         threading.Timer(0.5, lambda: webbrowser.open(f"http://127.0.0.1:{APP_PORT}")).start()

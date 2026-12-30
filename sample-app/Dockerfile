@@ -5,6 +5,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 
+ENV APP_HOST=0.0.0.0
 ENV AUTO_SEED=1
 ENV AUTO_SEED_INTERVAL_SECONDS=5
 ENV SAMPLE_LOG_FILE=/app/logs/sample-app.log
